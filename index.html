@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>DEVMOBILEx𝓠丶𝓚𝓱𝓪́𝓷𝓱</title>
+  <style>
+    body {
+      background: radial-gradient(circle at center, #1a1a1a, #000000);
+      color: #ffffff;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 40px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff;
+    }
+
+    .login-section,
+    .loading-bar,
+    .menu {
+      display: none;
+    }
+
+    .input-box {
+      padding: 10px;
+      font-size: 16px;
+      width: 200px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      background-color: #1e90ff;
+      color: #ffffff;
+      border: none;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #0077cc;
+    }
+
+    .loading-bar {
+      margin-top: 20px;
+    }
+
+    .progress {
+      width: 300px;
+      height: 20px;
+      background: #333;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: auto;
+      border: 1px solid #777;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to right, #00ffff, #0077cc);
+      transition: width 0.1s;
+    }
+
+    .menu {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .box {
+      border: 2px solid gold;
+      padding: 20px;
+      width: 300px;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 0 20px rgba(255, 255, 100, 0.2);
+    }
+
+    .box h3 {
+      margin-bottom: 15px;
+      color: #ffd700;
+    }
+
+    .function-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .toggle-btn {
+      background-color: #1e90ff;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+      min-width: 60px;
+    }
+
+    .toggle-btn.active {
+      background-color: #00cc66;
+    }
+
+    .range-value {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    .glow {
+      animation: flicker 1.5s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from {
+        opacity: 1;
+        text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 15px #0ff;
+      }
+      to {
+        opacity: 0.8;
+        text-shadow: 0 0 2px #0ff, 0 0 5px #0ff;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="glow">DEVMOBILEx𝓠丶𝓚𝓱𝓪́𝓷𝓱</h1>
+
+  <div class="login-section" id="login-section">
+    <input type="password" id="password" class="input-box" placeholder="Nhập mật khẩu" autocomplete="off">
+    <button class="btn" onclick="verifyPassword()">Vào</button>
+    <p id="error" style="color: red;"></p>
+  </div>
+
+  <div class="loading-bar" id="loading-bar">
+    <div class="progress">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <p>Đang tải... <span id="progress-percent">0%</span></p>
+  </div>
+
+  <div class="menu" id="menu">
+    <div class="box">
+      <h3>Chức năng chính</h3>
+      <div class="function-row">
+        <span>Nhẹ tâm</span>
+        <button class="toggle-btn" id="nheTamBtn" onclick="toggleFunction('nheTam')">OFF</button>
+      </div>
+      <div class="function-row">
+        <span>Bám đầu</span>
+        <button class="toggle-btn" id="bamDauBtn" onclick="toggleFunction('bamDau')">OFF</button>
+      </div>
+      <div class="function-row">
+        <span>Tâm Ảo</span>
+        <button class="toggle-btn" id="tamAoBtn" onclick="toggleFunction('tamAo')">OFF</button>
+      </div>
+      <div class="function-row">
+        <span>AimBot</span>
+        <button class="toggle-btn" id="aimbotBtn" onclick="toggleFunction('aimbot')">OFF</button>
+      </div>
+      <div class="function-row">
+        <span>Fix Lag</span>
+        <button class="toggle-btn" id="fixLagBtn" onclick="toggleFunction('fixLag')">OFF</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>Sensi</h3>
+      <input type="range" id="sensi" min="100" max="200" value="150" oninput="updateSlider('sensi')">
+      <div class="range-value">Giá trị: <span id="sensiVal">150</span></div>
+    </div>
+
+    <div class="box">
+      <h3>Boost nhạy</h3>
+      <input type="range" id="boost" min="1" max="10" value="5" oninput="updateSlider('boost')">
+      <div class="range-value">Mức: <span id="boostVal">5</span></div>
+    </div>
+  </div>
+
+  <script>
+    window.onload = () => {
+      document.getElementById('login-section').style.display = 'block';
+    };
+
+    function verifyPassword() {
+      const pass = document.getElementById('password').value;
+      if (pass === "1") {
+        document.getElementById('login-section').style.display = 'none';
+        startLoading();
+      } else {
+        document.getElementById('error').textContent = "Sai mật khẩu!";
+      }
+    }
+
+    function startLoading() {
+      const bar = document.getElementById('loading-bar');
+      const fill = document.getElementById('progress-fill');
+      const percent = document.getElementById('progress-percent');
+      bar.style.display = 'block';
+
+      let p = 0;
+      const interval = setInterval(() => {
+        p += 2;
+        fill.style.width = p + "%";
+        percent.textContent = p + "%";
+        if (p >= 100) {
+          clearInterval(interval);
+          bar.style.display = 'none';
+          document.getElementById('menu').style.display = 'flex';
+          loadSettings();
+        }
+      }, 50);
+    }
+
+    function toggleFunction(key) {
+      const current = localStorage.getItem(key) === "true";
+      const newState = !current;
+      localStorage.setItem(key, newState);
+
+      const btn = document.getElementById(key + 'Btn');
+      btn.textContent = newState ? "ON" : "OFF";
+      if (newState) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    }
+
+    function updateSlider(id) {
+      const val = document.getElementById(id).value;
+      document.getElementById(id + "Val").textContent = val;
+      localStorage.setItem(id, val);
+    }
+
+    function loadSettings() {
+      const funcs = ['nheTam', 'bamDau', 'tamAo', 'aimbot', 'fixLag'];
+      funcs.forEach(id => {
+        const state = localStorage.getItem(id) === "true";
+        const btn = document.getElementById(id + 'Btn');
+        btn.textContent = state ? "ON" : "OFF";
+        if (state) btn.classList.add('active');
+      });
+
+      ['sensi', 'boost'].forEach(id => {
+        const val = localStorage.getItem(id);
+        if (val) {
+          document.getElementById(id).value = val;
+          document.getElementById(id + 'Val').textContent = val;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
